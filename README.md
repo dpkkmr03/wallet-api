@@ -12,6 +12,8 @@ mvn compile exec:java
 
 Open `http://127.0.0.1:3000/`. Enter an amount in either account card and click **Send**, **Deposit**, or **Withdraw**. Stop the server with Ctrl+C.
 
+Each card shows its balance in paise and rupees. Choose **Paise** for whole numbers or **Rupees** for up to two decimal places. For example, entering `10.50` rupees sends `1050` paise to the API.
+
 If port 3000 is already in use, run `mvn compile exec:java "-Dexec.args=3001"` and open `http://127.0.0.1:3001`.
 
 New demo accounts start at zero. Deposit adds simulated funds from outside the two-account wallet. Withdraw removes simulated funds. Send moves funds to the other account.

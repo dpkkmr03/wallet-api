@@ -28,15 +28,32 @@ function showStatus(message, isError = false) {
 function setBusy(busy) {
   for (const form of forms) {
     form.elements.amount.disabled = busy;
+    form.elements.unit.disabled = busy;
     for (const button of form.querySelectorAll('button')) {
       button.disabled = busy;
     }
   }
 }
 
+function formatRupees(amountPaise) {
+  const paise = BigInt(amountPaise);
+  return '₹' + number.format(paise / 100n) + '.' + String(paise % 100n).padStart(2, '0');
+}
+
+function readAmount(value, unit) {
+  if (unit === 'paise') {
+    return /^[0-9]+$/.test(value) ? Number(value) : NaN;
+  }
+  if (!/^[0-9]+(?:\.[0-9]{1,2})?$/.test(value)) return NaN;
+  const [whole, fraction = ''] = value.split('.');
+  return Number(whole + fraction.padEnd(2, '0'));
+}
+
 function showBalances() {
   for (const key of ['a', 'b']) {
-    document.querySelector('#balance-' + key).textContent = number.format(accounts[key].balancePaise);
+    const balance = accounts[key].balancePaise;
+    document.querySelector('#balance-' + key).textContent = number.format(balance);
+    document.querySelector('#rupees-' + key).textContent = formatRupees(balance);
   }
 }
 
@@ -57,12 +74,21 @@ async function loadAccounts() {
 }
 
 for (const form of forms) {
+  form.elements.unit.addEventListener('change', () => {
+    const rupees = form.elements.unit.value === 'rupees';
+    const input = form.elements.amount;
+    input.value = '';
+    input.inputMode = rupees ? 'decimal' : 'numeric';
+    input.placeholder = rupees ? 'e.g. 10.50' : 'e.g. 100';
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const input = form.elements.amount;
-    const amountPaise = Number(input.value);
-    if (!/^[0-9]+$/.test(input.value) || !Number.isSafeInteger(amountPaise) || amountPaise <= 0) {
-      showStatus('Enter a positive whole number of paise.', true);
+    const unit = form.elements.unit.value;
+    const amountPaise = readAmount(input.value.trim(), unit);
+    if (!Number.isSafeInteger(amountPaise) || amountPaise <= 0) {
+      showStatus(unit === 'rupees' ? 'Enter a positive rupee amount with up to two decimal places.'
+        : 'Enter a positive whole number of paise.', true);
       return;
     }
 
@@ -70,7 +96,7 @@ for (const form of forms) {
     const to = from === 'a' ? 'b' : 'a';
     const action = event.submitter?.value || 'send';
     const accountName = 'Account ' + from.toUpperCase();
-    const amountLabel = number.format(amountPaise) + ' paise';
+    const amountLabel = unit === 'rupees' ? formatRupees(amountPaise) : number.format(amountPaise) + ' paise';
     setBusy(true);
     showStatus('Updating balances…');
     try {

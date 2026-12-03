@@ -12,7 +12,7 @@
     <header class="intro">
       <p class="mode">Demo accounts</p>
       <h1>Wallet accounts</h1>
-      <p>Deposit, withdraw, or send paise between your two demo accounts.</p>
+      <p>Deposit, withdraw, or send money between your two demo accounts.</p>
     </header>
 
     <section class="workspace" aria-label="Wallet accounts">
@@ -21,10 +21,15 @@
           <h2 id="title-a">Account A</h2>
           <p class="label">Balance</p>
           <p class="balance"><span id="balance-a">—</span> <span class="unit">paise</span></p>
+          <p class="equivalent" id="rupees-a"></p>
           <form data-wallet="a">
-            <label for="amount-a">Amount in paise</label>
+            <label for="amount-a">Amount</label>
             <div class="controls">
-              <input id="amount-a" name="amount" inputmode="numeric" pattern="[0-9]+" placeholder="e.g. 100" required disabled>
+              <input id="amount-a" name="amount" inputmode="numeric" placeholder="e.g. 100" required disabled>
+              <select name="unit" aria-label="Amount unit for Account A" disabled>
+                <option value="paise">Paise</option>
+                <option value="rupees">Rupees (₹)</option>
+              </select>
             </div>
             <div class="actions">
               <button name="action" value="send" disabled>Send to B</button>
@@ -38,10 +43,15 @@
           <h2 id="title-b">Account B</h2>
           <p class="label">Balance</p>
           <p class="balance"><span id="balance-b">—</span> <span class="unit">paise</span></p>
+          <p class="equivalent" id="rupees-b"></p>
           <form data-wallet="b">
-            <label for="amount-b">Amount in paise</label>
+            <label for="amount-b">Amount</label>
             <div class="controls">
-              <input id="amount-b" name="amount" inputmode="numeric" pattern="[0-9]+" placeholder="e.g. 50" required disabled>
+              <input id="amount-b" name="amount" inputmode="numeric" placeholder="e.g. 50" required disabled>
+              <select name="unit" aria-label="Amount unit for Account B" disabled>
+                <option value="paise">Paise</option>
+                <option value="rupees">Rupees (₹)</option>
+              </select>
             </div>
             <div class="actions">
               <button name="action" value="send" disabled>Send to A</button>
