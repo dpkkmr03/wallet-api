@@ -12,7 +12,7 @@ mvn compile exec:java
 
 Open `http://127.0.0.1:3000/`. Enter an amount in either account card and click **Send**, **Deposit**, or **Withdraw**. Stop the server with Ctrl+C.
 
-Each card shows its balance in paise and rupees. Choose **Paise** for whole numbers or **Rupees** for up to two decimal places. For example, entering `10.50` rupees sends `1050` paise to the API.
+Each card highlights the balance in rupees and shows the paise equivalent underneath. **Rupees** is selected by default and accepts up to two decimal places. Choose **Paise** to enter whole paise. Entering `10.50` rupees sends `1050` paise to the API.
 
 If port 3000 is already in use, run `mvn compile exec:java "-Dexec.args=3001"` and open `http://127.0.0.1:3001`.
 
@@ -20,7 +20,7 @@ New demo accounts start at zero. Deposit adds simulated funds from outside the t
 
 Balances are saved in `data/balances.json`. Use the same project directory and browser URL after a restart to see the same accounts. The browser remembers their IDs at that URL. The server allows one running instance per data file. You can pass a second argument for a separate data file, for example `mvn compile exec:java "-Dexec.args=3001 target/demo-balances.json"`.
 
-To check the UI from zero, deposit 500 into A, send 175 to B, then withdraw 75 from B. A should show 325 and B should show 100. Withdrawing 101 from B should fail. Restart the server and refresh to verify both balances.
+To check the UI from zero, deposit ₹5.00 into A, send ₹1.75 to B, then withdraw ₹0.75 from B. A should show ₹3.25 and B should show ₹1.00. Withdrawing ₹1.01 from B should fail. Restart the server and refresh to verify both balances.
 
 ## Test it
 

@@ -20,15 +20,15 @@
         <article class="card" aria-labelledby="title-a">
           <h2 id="title-a">Account A</h2>
           <p class="label">Balance</p>
-          <p class="balance"><span id="balance-a">—</span> <span class="unit">paise</span></p>
-          <p class="equivalent" id="rupees-a"></p>
+          <p class="balance" id="rupees-a">—</p>
+          <p class="equivalent"><span id="balance-a">—</span> paise</p>
           <form data-wallet="a">
             <label for="amount-a">Amount</label>
             <div class="controls">
-              <input id="amount-a" name="amount" inputmode="numeric" placeholder="e.g. 100" required disabled>
+              <input id="amount-a" name="amount" inputmode="decimal" placeholder="e.g. 10.50" required disabled>
               <select name="unit" aria-label="Amount unit for Account A" disabled>
-                <option value="paise">Paise</option>
                 <option value="rupees">Rupees (₹)</option>
+                <option value="paise">Paise</option>
               </select>
             </div>
             <div class="actions">
@@ -42,15 +42,15 @@
         <article class="card" aria-labelledby="title-b">
           <h2 id="title-b">Account B</h2>
           <p class="label">Balance</p>
-          <p class="balance"><span id="balance-b">—</span> <span class="unit">paise</span></p>
-          <p class="equivalent" id="rupees-b"></p>
+          <p class="balance" id="rupees-b">—</p>
+          <p class="equivalent"><span id="balance-b">—</span> paise</p>
           <form data-wallet="b">
             <label for="amount-b">Amount</label>
             <div class="controls">
-              <input id="amount-b" name="amount" inputmode="numeric" placeholder="e.g. 50" required disabled>
+              <input id="amount-b" name="amount" inputmode="decimal" placeholder="e.g. 10.50" required disabled>
               <select name="unit" aria-label="Amount unit for Account B" disabled>
-                <option value="paise">Paise</option>
                 <option value="rupees">Rupees (₹)</option>
+                <option value="paise">Paise</option>
               </select>
             </div>
             <div class="actions">
