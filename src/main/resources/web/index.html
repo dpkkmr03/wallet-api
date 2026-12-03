@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallet Transfer Demo</title>
+  <link rel="stylesheet" href="/wallet.css">
+  <script type="module" src="/wallet.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="mode">Demo accounts</p>
+      <h1>Wallet accounts</h1>
+      <p>Deposit, withdraw, or send paise between your two demo accounts.</p>
+    </header>
+
+    <section class="workspace" aria-label="Wallet accounts">
+      <div class="accounts">
+        <article class="card" aria-labelledby="title-a">
+          <h2 id="title-a">Account A</h2>
+          <p class="label">Balance</p>
+          <p class="balance"><span id="balance-a">—</span> <span class="unit">paise</span></p>
+          <form data-wallet="a">
+            <label for="amount-a">Amount in paise</label>
+            <div class="controls">
+              <input id="amount-a" name="amount" inputmode="numeric" pattern="[0-9]+" placeholder="e.g. 100" required disabled>
+            </div>
+            <div class="actions">
+              <button name="action" value="send" disabled>Send to B</button>
+              <button class="secondary" name="action" value="deposit" disabled>Deposit</button>
+              <button class="secondary" name="action" value="withdraw" disabled>Withdraw</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card" aria-labelledby="title-b">
+          <h2 id="title-b">Account B</h2>
+          <p class="label">Balance</p>
+          <p class="balance"><span id="balance-b">—</span> <span class="unit">paise</span></p>
+          <form data-wallet="b">
+            <label for="amount-b">Amount in paise</label>
+            <div class="controls">
+              <input id="amount-b" name="amount" inputmode="numeric" pattern="[0-9]+" placeholder="e.g. 50" required disabled>
+            </div>
+            <div class="actions">
+              <button name="action" value="send" disabled>Send to A</button>
+              <button class="secondary" name="action" value="deposit" disabled>Deposit</button>
+              <button class="secondary" name="action" value="withdraw" disabled>Withdraw</button>
+            </div>
+          </form>
+        </article>
+      </div>
+      <p id="status" class="status" role="status" aria-atomic="true">Loading balances…</p>
+    </section>
+  </main>
+</body>
+</html>

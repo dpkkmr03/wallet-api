@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172b28;
+  background: #eef3ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(920px, calc(100% - 32px)); margin: clamp(36px, 9vw, 110px) auto; }
+.intro { margin-bottom: 28px; }
+.intro p { color: #48615a; margin: 12px 0 0; }
+.intro .mode { color: #245e4c; font-weight: 650; font-size: .875rem; margin: 0 0 12px; }
+h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 4.5rem); letter-spacing: -.07em; line-height: 1; }
+.workspace { padding: clamp(12px, 2.5vw, 24px); border: 1px solid #cedbd4; border-radius: 24px; background: #e3ebe5; }
+.accounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { min-width: 0; padding: clamp(18px, 3vw, 32px); border: 1px solid #d6e0d9; border-radius: 16px; background: #fff; }
+h2 { margin: 0 0 28px; font-size: 1.125rem; }
+.label, label { color: #466059; font-size: .875rem; font-weight: 600; }
+.label { margin: 0 0 4px; }
+.balance { margin: 0 0 28px; font-weight: 700; font-size: clamp(1.75rem, 4vw, 3rem); letter-spacing: -.05em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.unit { color: #466059; font-size: .875rem; font-weight: 500; letter-spacing: 0; }
+.controls { display: flex; gap: 8px; margin-top: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.actions button { flex: 1 0 auto; }
+input, button { min-height: 46px; border-radius: 8px; font: inherit; }
+input { min-width: 0; width: 100%; padding: 8px 12px; border: 1px solid #a4b7ac; color: inherit; }
+button { background: #155542; color: white; border: 0; cursor: pointer; padding: 8px 14px; white-space: nowrap; font-weight: 650; }
+button:hover:enabled { background: #0d4434; }
+button.secondary { background: #edf4ef; color: #155542; border: 1px solid #c3d5ca; }
+button.secondary:hover:enabled { background: #dcebe1; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #427d63; outline-offset: 3px; }
+.status { padding: 12px 14px; margin: 14px 0 0; border-radius: 9px; background: #f6faf7; color: #284a40; font-size: .9375rem; }
+.status[data-error="true"] { background: #fff1ed; color: #8a331e; }
+@media (max-width: 640px) { .accounts { grid-template-columns: 1fr; } }
